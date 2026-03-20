@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Bot - Order Regional Cuisine</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar">
+            <div class="logo">
+                <i class="fas fa-robot"></i>
+                <h2>Food Bot</h2>
+                <p class="tagline">Your Regional Food Assistant</p>
+            </div>
+            
+            <div class="stats">
+                <div class="stat-item">
+                    <i class="fas fa-utensils"></i>
+                    <div>
+                        <h4>Total Foods</h4>
+                        <p id="total-foods">Loading...</p>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <h4>States</h4>
+                        <p id="total-states">Loading...</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="order-history">
+                <h3><i class="fas fa-history"></i> Recent Orders</h3>
+                <div id="order-history">
+                    <p class="empty-history">No orders yet</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="main-content">
+            <header class="chat-header">
+                <div class="header-left">
+                    <h1><i class="fas fa-utensils"></i> Regional Food Bot</h1>
+                    <p>Discover authentic foods from every corner of India</p>
+                </div>
+                <div class="header-right">
+                    <button id="restart-btn" class="header-btn">
+                        <i class="fas fa-redo"></i> Restart
+                    </button>
+                </div>
+            </header>
+            
+            <div id="chat-container">
+                <div id="chat-box">
+                    <div class="welcome-message">
+                        <div class="message bot-msg">
+                            <div class="message-header">
+                                <i class="fas fa-robot"></i>
+                                <strong>Food Bot</strong>
+                                <span class="time">Just now</span>
+                            </div>
+                            <div class="message-content">
+                                <strong>Welcome to Food Bot! 🍽️</strong><br>
+                                I'll help you order delicious regional foods from across India. Let's start by selecting your state.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="input-area">
+                    <div id="typing-indicator" class="typing">
+                        <span class="dot"></span>
+                        <span class="dot"></span>
+                        <span class="dot"></span>
+                        <span>Food Bot is typing...</span>
+                    </div>
+                    <div class="input-group">
+                        <input type="text" id="user-input" placeholder="Type your message or select from options..." autocomplete="off">
+                        <button id="send-btn" class="input-btn"><i class="fas fa-paper-plane"></i></button>
+                        <button id="voice-btn" class="input-btn"><i class="fas fa-microphone"></i></button>
+                    </div>
+                        <!-- Add this AFTER the input-group but BEFORE quick-actions -->
+                        <div id="typing-suggestions" class="typing-suggestions">
+                            <!-- Suggestions will appear here -->
+                        </div>
+
+
+                    <div class="quick-actions">
+                        <button class="quick-btn" data-action="restart">
+                            <i class="fas fa-home"></i> Restart
+                        </button>
+                        <button class="quick-btn" data-action="menu">
+                            <i class="fas fa-bars"></i> Menu
+                        </button>
+                        <button class="quick-btn" data-action="help">
+                            <i class="fas fa-question-circle"></i> Help
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="progress-bar">
+                <div class="progress-step active" data-step="1">
+                    <div class="step-number">1</div>
+                    <div class="step-text">Select State</div>
+                </div>
+                <div class="progress-step" data-step="2">
+                    <div class="step-number">2</div>
+                    <div class="step-text">Choose Food</div>
+                </div>
+                <div class="progress-step" data-step="3">
+                    <div class="step-number">3</div>
+                    <div class="step-text">Confirm Order</div>
+                </div>
+                <div class="progress-step" data-step="4">
+                    <div class="step-number">4</div>
+                    <div class="step-text">Payment</div>
+                </div>
+                <div class="progress-step" data-step="5">
+                    <div class="step-number">5</div>
+                    <div class="step-text">Complete</div>
+                </div>
+            </div>
+            
+            <footer class="chat-footer">
+                <div class="footer-content">
+                    <p><i class="fas fa-shield-alt"></i> Secure Payment</p>
+                    <p><i class="fas fa-truck"></i> 30-45 min Delivery</p>
+                    <p><i class="fas fa-headset"></i> 24/7 Support</p>
+                </div>
+                <p class="copyright">© 2024 Food Bot | All Regional Foods Available</p>
+            </footer>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
